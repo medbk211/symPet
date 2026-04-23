@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SymPet Admin - Orders</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#dbe4ea",
+                        "tertiary-container": "#666f74",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-variant": "#e1e2ed",
+                        "primary": "#004ac6",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary": "#4e565b",
+                        "surface-container": "#ededf9",
+                        "surface": "#faf8ff",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-tertiary-fixed": "#141d21",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c3c6d7",
+                        "surface-bright": "#faf8ff",
+                        "surface-container-high": "#e7e7f3",
+                        "secondary-container": "#6cf8bb",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191b23",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#2563eb",
+                        "inverse-surface": "#2e3039",
+                        "on-secondary-container": "#00714d",
+                        "outline": "#737686",
+                        "on-surface-variant": "#434655",
+                        "on-secondary-fixed-variant": "#005236",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-secondary-fixed": "#002113",
+                        "inverse-on-surface": "#f0f0fb",
+                        "surface-container-highest": "#e1e2ed",
+                        "on-tertiary-fixed-variant": "#3f484d",
+                        "surface-tint": "#0053db",
+                        "secondary": "#006c49",
+                        "primary-fixed": "#dbe1ff",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-dim": "#d9d9e5",
+                        "on-tertiary-container": "#e9f2f8",
+                        "on-background": "#191b23",
+                        "surface-container-low": "#f3f3fe",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#00174b",
+                        "background": "#faf8ff",
+                        "tertiary-fixed-dim": "#bfc8ce",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xxl": "48px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "h1": ["Manrope"],
+                        "h3": ["Manrope"],
+                        "label-md": ["Manrope"],
+                        "caption": ["Manrope"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full flex flex-col p-4 bg-white dark:bg-slate-950 h-screen w-64 border-r border-r border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none z-50">
+<div class="mb-8 px-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xl">
+                S
+            </div>
+<div>
+<h1 class="text-2xl font-black tracking-tight text-blue-600 dark:text-blue-400 font-h2 text-h2">SymPet</h1>
+<p class="text-slate-500 font-caption text-caption">Admin Portal</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200 font-manrope text-sm font-medium rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 rounded-lg font-bold font-manrope text-sm transition-transform hover:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+                Orders
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200 font-manrope text-sm font-medium rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                Customers
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200 font-manrope text-sm font-medium rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200 font-manrope text-sm font-medium rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+</div>
+<button class="w-full mt-6 py-3 px-4 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+            New Product
+        </button>
+<div class="mt-8 flex flex-col gap-2 pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200 font-manrope text-sm font-medium rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200 font-manrope text-sm font-medium rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="ml-64 flex-1 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 flex items-center justify-between px-8 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md docked full-width top-0 border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none font-manrope text-sm font-medium">
+<div class="flex items-center gap-6">
+<!-- Search on left -->
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary w-64" placeholder="Search orders..." type="text"/>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-6 h-full">
+<a class="h-full flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all font-label-md text-label-md" href="#">Dashboard</a>
+<a class="h-full flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all font-label-md text-label-md" href="#">Quick Reports</a>
+</nav>
+<div class="flex items-center gap-4 text-slate-500">
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="account_circle">account_circle</span></button>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 mt-16 p-8 bg-surface-container-lowest">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-h1 text-h1 text-on-background">Orders</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Manage and track customer orders.</p>
+</div>
+<div class="flex gap-4">
+<button class="px-4 py-2 bg-surface border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface flex items-center gap-2 hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined">download</span>
+                        Export
+                    </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors shadow-sm">
+                        Create Order
+                    </button>
+</div>
+</div>
+<!-- Filters & Bulk Actions -->
+<div class="bg-surface border border-outline-variant rounded-xl p-4 mb-6 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant">
+<input class="rounded text-primary focus:ring-primary border-outline-variant h-4 w-4" type="checkbox"/>
+<span class="font-label-md text-label-md text-on-surface-variant">Select All</span>
+</div>
+<div class="h-6 w-px bg-outline-variant mx-2"></div>
+<button class="font-label-md text-label-md text-outline hover:text-primary transition-colors flex items-center gap-1 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                        Mark Shipped
+                    </button>
+<button class="font-label-md text-label-md text-error hover:text-on-error-container transition-colors flex items-center gap-1 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+                        Cancel
+                    </button>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<select class="appearance-none pl-4 pr-10 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary shadow-sm cursor-pointer">
+<option>All Statuses</option>
+<option>Processing</option>
+<option>Shipped</option>
+<option>Delivered</option>
+<option>Cancelled</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">arrow_drop_down</span>
+</div>
+<div class="relative">
+<select class="appearance-none pl-4 pr-10 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary shadow-sm cursor-pointer">
+<option>Last 30 Days</option>
+<option>Last 7 Days</option>
+<option>This Month</option>
+<option>Custom Range</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">calendar_today</span>
+</div>
+</div>
+</div>
+<!-- Orders Table (Bento Style/Card List) -->
+<div class="bg-surface rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-semibold w-12 text-center"></th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-semibold">Order ID</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-semibold">Customer</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-semibold">Date</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-semibold">Status</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-semibold text-right">Total</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant font-semibold w-12 text-center"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="p-4 text-center">
+<input class="rounded text-primary focus:ring-primary border-outline-variant h-4 w-4" type="checkbox"/>
+</td>
+<td class="p-4 font-label-md text-label-md text-on-surface">
+<a class="hover:text-primary transition-colors" href="#">#ORD-9021</a>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center font-bold font-caption text-caption">JD</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Jane Doe</p>
+<p class="font-caption text-caption text-outline">jane.d@example.com</p>
+</div>
+</div>
+</td>
+<td class="p-4 font-body-md text-body-md text-on-surface-variant">Oct 24, 2023</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-caption text-caption font-semibold bg-surface-container-high text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline mr-1.5"></span>
+                                    Processing
+                                </span>
+</td>
+<td class="p-4 font-label-md text-label-md text-on-surface font-semibold text-right">$145.00</td>
+<td class="p-4 text-center">
+<button class="text-outline hover:text-on-surface opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="p-4 text-center">
+<input class="rounded text-primary focus:ring-primary border-outline-variant h-4 w-4" type="checkbox"/>
+</td>
+<td class="p-4 font-label-md text-label-md text-on-surface">
+<a class="hover:text-primary transition-colors" href="#">#ORD-9020</a>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<img alt="Avatar" class="w-8 h-8 rounded-full object-cover" data-alt="Close up portrait of a young professional man with a neutral expression against a light background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCP-ht4kNxr5QqyZzA9xF4i1XxwxKQoV39McveFoT5e7tiuwz_BWsWbEmrmyEqNLX5jspuZgxq2WsPcvlEeF26JfUDFSnujeZjoOQqJGY9-pityUizn3H54DbonKURQaYZac7uw204EUJ2QnPB6RDfRW-kWwSeHGVOBGXWKjqKHaAD398BBehWWmEbUQ6GjxtgSmfjBuVSugfO_crcXOm3w8Unv0XnT1qNGOwUtozI18NNI_9CbW8PKbCus_PeiemaiZRn1-e5Z7s"/>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Michael Smith</p>
+<p class="font-caption text-caption text-outline">msmith@company.net</p>
+</div>
+</div>
+</td>
+<td class="p-4 font-body-md text-body-md text-on-surface-variant">Oct 23, 2023</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-caption text-caption font-semibold bg-primary-fixed text-on-primary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span>
+                                    Shipped
+                                </span>
+</td>
+<td class="p-4 font-label-md text-label-md text-on-surface font-semibold text-right">$89.50</td>
+<td class="p-4 text-center">
+<button class="text-outline hover:text-on-surface opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="p-4 text-center">
+<input class="rounded text-primary focus:ring-primary border-outline-variant h-4 w-4" type="checkbox"/>
+</td>
+<td class="p-4 font-label-md text-label-md text-on-surface">
+<a class="hover:text-primary transition-colors" href="#">#ORD-9019</a>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold font-caption text-caption">RJ</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Rachel Johnson</p>
+<p class="font-caption text-caption text-outline">rachel.j@email.com</p>
+</div>
+</div>
+</td>
+<td class="p-4 font-body-md text-body-md text-on-surface-variant">Oct 22, 2023</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-caption text-caption font-semibold bg-secondary-fixed text-on-secondary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-1.5"></span>
+                                    Delivered
+                                </span>
+</td>
+<td class="p-4 font-label-md text-label-md text-on-surface font-semibold text-right">$210.00</td>
+<td class="p-4 text-center">
+<button class="text-outline hover:text-on-surface opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="p-4 text-center">
+<input class="rounded text-primary focus:ring-primary border-outline-variant h-4 w-4" type="checkbox"/>
+</td>
+<td class="p-4 font-label-md text-label-md text-on-surface">
+<a class="hover:text-primary transition-colors" href="#">#ORD-9018</a>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<img alt="Avatar" class="w-8 h-8 rounded-full object-cover" data-alt="Portrait of a young woman with a warm smile, wearing a simple white top, neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_an-hjg1VmJSQ6eb5DL34jFxDgqWfcfiZN6hLtOePJ97c515wav7sHSWQMqHbga0wd3ZX8ajC7ccVQUyA1cHKyJq8gnKcbS1KmYorHzPmQu7bAFQUHv-g8aj4M2leocdk26LbsT7zruhCkMI-RmBaikme4u91uUr3qYPKPwisebAFg1kA-mnnRzENDF-QRcgEdmy71xHsSD_thIwuf1dEDGn-hfnervTBSy9f09j--HSRe18Hm3OVjZc_KI4I9ihB_6mHEe2FiGI"/>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Emily Chen</p>
+<p class="font-caption text-caption text-outline">echen22@mail.com</p>
+</div>
+</div>
+</td>
+<td class="p-4 font-body-md text-body-md text-on-surface-variant">Oct 21, 2023</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-caption text-caption font-semibold bg-error-container text-on-error-container">
+<span class="w-1.5 h-1.5 rounded-full bg-error mr-1.5"></span>
+                                    Cancelled
+                                </span>
+</td>
+<td class="p-4 font-label-md text-label-md text-on-surface font-semibold text-right">$45.00</td>
+<td class="p-4 text-center">
+<button class="text-outline hover:text-on-surface opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="p-4 border-t border-outline-variant flex items-center justify-between bg-surface">
+<p class="font-caption text-caption text-outline">Showing 1 to 4 of 48 entries</p>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-lg border border-outline-variant flex items-center justify-center text-outline hover:bg-surface-container-low transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md shadow-sm">1</button>
+<button class="w-8 h-8 rounded-lg border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors font-label-md text-label-md">2</button>
+<button class="w-8 h-8 rounded-lg border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors font-label-md text-label-md">3</button>
+<button class="w-8 h-8 rounded-lg border border-outline-variant flex items-center justify-center text-outline hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

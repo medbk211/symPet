@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SymPet - Inventory Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#dbe4ea",
+                        "tertiary-container": "#666f74",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-variant": "#e1e2ed",
+                        "primary": "#004ac6",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary": "#4e565b",
+                        "surface-container": "#ededf9",
+                        "surface": "#faf8ff",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-tertiary-fixed": "#141d21",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c3c6d7",
+                        "surface-bright": "#faf8ff",
+                        "surface-container-high": "#e7e7f3",
+                        "secondary-container": "#6cf8bb",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191b23",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#2563eb",
+                        "inverse-surface": "#2e3039",
+                        "on-secondary-container": "#00714d",
+                        "outline": "#737686",
+                        "on-surface-variant": "#434655",
+                        "on-secondary-fixed-variant": "#005236",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-secondary-fixed": "#002113",
+                        "inverse-on-surface": "#f0f0fb",
+                        "surface-container-highest": "#e1e2ed",
+                        "on-tertiary-fixed-variant": "#3f484d",
+                        "surface-tint": "#0053db",
+                        "secondary": "#006c49",
+                        "primary-fixed": "#dbe1ff",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-dim": "#d9d9e5",
+                        "on-tertiary-container": "#e9f2f8",
+                        "on-background": "#191b23",
+                        "surface-container-low": "#f3f3fe",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#00174b",
+                        "background": "#faf8ff",
+                        "tertiary-fixed-dim": "#bfc8ce",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xxl": "48px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "h1": ["Manrope"],
+                        "h3": ["Manrope"],
+                        "label-md": ["Manrope"],
+                        "caption": ["Manrope"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 w-64 border-r border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-sm dark:shadow-none z-50">
+<div class="mb-8 px-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xl">S</div>
+<div>
+<h1 class="text-2xl font-black tracking-tight text-blue-600 dark:text-blue-400">SymPet</h1>
+<p class="font-caption text-caption text-on-surface-variant">Admin Portal</p>
+</div>
+</div>
+<button class="w-full mb-6 bg-primary text-on-primary hover:bg-primary/90 transition-colors duration-200 py-3 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add</span>
+            New Product
+        </button>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200 font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+                Orders
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200 font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined">group</span>
+                Customers
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200 font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200 font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200 font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined">help</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200 font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 flex flex-col h-full bg-surface">
+<!-- TopAppBar -->
+<header class="w-full h-16 flex items-center justify-between px-8 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm dark:shadow-none border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-6">
+<!-- Navigation Links for Top App Bar -->
+<nav class="hidden md:flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all font-manrope text-sm font-medium" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all font-manrope text-sm font-medium" href="#">Quick Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-64 h-[36px] pl-10 pr-4 rounded-full border border-outline-variant bg-surface-container-low text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Search across store..." type="text"/>
+</div>
+<button class="w-10 h-10 rounded-full hover:bg-surface-variant flex items-center justify-center text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full hover:bg-surface-variant flex items-center justify-center text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+<button class="w-10 h-10 rounded-full hover:bg-surface-variant flex items-center justify-center text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Page Content -->
+<div class="flex-1 overflow-y-auto p-8">
+<!-- Action Bar & Title -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<h2 class="font-h2 text-h2 text-on-surface">Inventory Management</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage your product catalog, stock levels, and pricing.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="h-10 px-4 rounded-lg border border-outline-variant bg-surface flex items-center gap-2 hover:bg-surface-variant transition-colors font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export
+                    </button>
+<button class="h-10 px-4 rounded-lg border border-outline-variant bg-surface flex items-center gap-2 hover:bg-surface-variant transition-colors font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filters
+                    </button>
+<button class="h-10 px-4 rounded-lg bg-primary text-on-primary flex items-center gap-2 hover:bg-primary/90 transition-colors font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        Add Product
+                    </button>
+</div>
+</div>
+<!-- Data Table Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-variant shadow-sm overflow-hidden">
+<!-- Table Controls -->
+<div class="p-4 border-b border-surface-variant flex justify-between items-center bg-surface">
+<div class="relative w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-lg border border-outline-variant bg-surface-container-lowest text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Search products, SKUs..." type="text"/>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-caption text-caption">
+<span>Showing 1-10 of 245</span>
+<button class="w-8 h-8 rounded hover:bg-surface-variant flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded hover:bg-surface-variant flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-variant bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<th class="p-4 font-semibold w-12 text-center">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</th>
+<th class="p-4 font-semibold">Product</th>
+<th class="p-4 font-semibold">SKU</th>
+<th class="p-4 font-semibold">Category</th>
+<th class="p-4 font-semibold text-right">Price</th>
+<th class="p-4 font-semibold">Stock</th>
+<th class="p-4 font-semibold text-center">Status</th>
+<th class="p-4 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface divide-y divide-surface-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="p-4 text-center">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden border border-surface-variant flex-shrink-0 bg-surface-container">
+<img alt="Premium Dog Food" class="w-full h-full object-cover" data-alt="close up of a modern bag of premium dog food on a clean studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiPIkxsj1ou4rZBZ5WkLyhx7al6PwQIijWeuyPm_SYXpbig-ACthul0whrXw1ZwU3CtxKuBu_7rhujHjzMPuAsFh1n4t83MwlJcoIVzhv_gzVzVh0y0u8PjSEomeOqHeVXGC__KxHwraAS3xnNH3aAdwR6pi-rrL-Zxg5eFLSxYKF33vb3hHSc7UKIeMl7pcePaN5IZZKMLraWZNqkWzPgSyiCUbrULeEqyvhZYcwNDqg9gbW48OIkV8pZ7uDZiIqUiU2DZEgbD0Y"/>
+</div>
+<div>
+<div class="font-medium text-on-surface">Premium Salmon Kibble</div>
+<div class="font-caption text-caption text-on-surface-variant">15lb Bag</div>
+</div>
+</div>
+</td>
+<td class="p-4 text-on-surface-variant font-mono text-sm">FD-DOG-SLM-15</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-variant text-on-surface-variant">
+                                        Food
+                                    </span>
+</td>
+<td class="p-4 text-right font-medium">$54.99</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="w-16 h-1.5 rounded-full bg-surface-variant overflow-hidden">
+<div class="h-full bg-secondary w-[80%] rounded-full"></div>
+</div>
+<span class="text-on-surface-variant">142</span>
+</div>
+</td>
+<td class="p-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary-container text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-container"></span>
+                                        In Stock
+                                    </span>
+</td>
+<td class="p-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 rounded hover:bg-surface-variant flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded hover:bg-error-container flex items-center justify-center text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="p-4 text-center">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden border border-surface-variant flex-shrink-0 bg-surface-container">
+<img alt="Interactive Cat Toy" class="w-full h-full object-cover" data-alt="colorful interactive cat feather toy isolated on a bright minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwrnJntu8Ws5EEmvPQJ6n7vX6X03r8MmwVlNzDidS0gtoTH7KTsSLaAh6W95xXUGauA1QPVXd4ZoFGZJYbFWBmZByFGXgX5BAu6HmHIbDw8HC-6gV_OA3ejWcvbbePCg3Qr_rCwxlFdSfTXUAEYZwvdM5KOofKW-dZGqVAvsJlOxpmQtQb0uTruhfmxp6Tq9zLVnM_MqSbGYcw9NCI_0HH_19hcyVcf06ccHnVChtgrVt7bww6TC4rKqOtFRWtbumPCflQmrBb01Y"/>
+</div>
+<div>
+<div class="font-medium text-on-surface">Feather Teaser Wand</div>
+<div class="font-caption text-caption text-on-surface-variant">Assorted Colors</div>
+</div>
+</div>
+</td>
+<td class="p-4 text-on-surface-variant font-mono text-sm">TY-CAT-FTH-01</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-variant text-on-surface-variant">
+                                        Toys
+                                    </span>
+</td>
+<td class="p-4 text-right font-medium">$12.50</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="w-16 h-1.5 rounded-full bg-surface-variant overflow-hidden">
+<div class="h-full bg-amber-500 w-[15%] rounded-full"></div>
+</div>
+<span class="text-on-surface-variant">12</span>
+</div>
+</td>
+<td class="p-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                                        Low Stock
+                                    </span>
+</td>
+<td class="p-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 rounded hover:bg-surface-variant flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded hover:bg-error-container flex items-center justify-center text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="p-4 text-center">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden border border-surface-variant flex-shrink-0 bg-surface-container flex items-center justify-center text-outline-variant">
+<span class="material-symbols-outlined text-3xl">image</span>
+</div>
+<div>
+<div class="font-medium text-on-surface text-on-surface-variant opacity-60">Orthopedic Dog Bed</div>
+<div class="font-caption text-caption text-on-surface-variant opacity-60">Large</div>
+</div>
+</div>
+</td>
+<td class="p-4 text-on-surface-variant font-mono text-sm opacity-60">BD-DOG-ORT-LG</td>
+<td class="p-4 opacity-60">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-variant text-on-surface-variant">
+                                        Beds
+                                    </span>
+</td>
+<td class="p-4 text-right font-medium opacity-60">$89.99</td>
+<td class="p-4 opacity-60">
+<div class="flex items-center gap-2">
+<div class="w-16 h-1.5 rounded-full bg-surface-variant overflow-hidden">
+<div class="h-full bg-error w-0 rounded-full"></div>
+</div>
+<span class="text-on-surface-variant">0</span>
+</div>
+</td>
+<td class="p-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-error-container text-on-error-container">
+<span class="w-1.5 h-1.5 rounded-full bg-on-error-container"></span>
+                                        Out of Stock
+                                    </span>
+</td>
+<td class="p-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 rounded hover:bg-surface-variant flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded hover:bg-error-container flex items-center justify-center text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="p-4 text-center">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden border border-surface-variant flex-shrink-0 bg-surface-container">
+<img alt="Ceramic Pet Bowl" class="w-full h-full object-cover" data-alt="minimalist white ceramic pet bowl on a light wooden surface soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbgaljxJ65ne98uI2QD6-OKtR-4-_7V3O6NiiK-RzLn262Aww4tHPBE2DSPLwlCeNJUdVLR_uKnLx0QAZ7P65W6lbSheoxOLrpnxAj6By12aT1Fi2V9SM26ZlcRBWELcRNGmyoM3RJMh4b5WK30QVWvFTNuOUUlid8CPLdsRNLwWYKzemkasLrDuXX2JQdbpmSj-xcF9hvP-GKCnNCiWWthuaLBOOeO-6hlreCF3zMIkZMytFC4aepMoP-G70KbmZHZ_uatfFKQqM"/>
+</div>
+<div>
+<div class="font-medium text-on-surface">Minimalist Ceramic Bowl</div>
+<div class="font-caption text-caption text-on-surface-variant">Matte White</div>
+</div>
+</div>
+</td>
+<td class="p-4 text-on-surface-variant font-mono text-sm">BW-CER-WHT-01</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-variant text-on-surface-variant">
+                                        Bowls
+                                    </span>
+</td>
+<td class="p-4 text-right font-medium">$24.00</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="w-16 h-1.5 rounded-full bg-surface-variant overflow-hidden">
+<div class="h-full bg-secondary w-[45%] rounded-full"></div>
+</div>
+<span class="text-on-surface-variant">68</span>
+</div>
+</td>
+<td class="p-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary-container text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-container"></span>
+                                        In Stock
+                                    </span>
+</td>
+<td class="p-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 rounded hover:bg-surface-variant flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded hover:bg-error-container flex items-center justify-center text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</body></html>

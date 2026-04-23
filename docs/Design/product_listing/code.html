@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SymPet - Shop</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2e3039",
+                        "on-tertiary-container": "#e9f2f8",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-background": "#191b23",
+                        "on-error": "#ffffff",
+                        "primary": "#004ac6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e1e2ed",
+                        "on-secondary-container": "#00714d",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary-container": "#eeefff",
+                        "surface-bright": "#faf8ff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-high": "#e7e7f3",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-variant": "#e1e2ed",
+                        "tertiary-fixed-dim": "#bfc8ce",
+                        "secondary-container": "#6cf8bb",
+                        "on-error-container": "#93000a",
+                        "surface": "#faf8ff",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c3c6d7",
+                        "surface-tint": "#0053db",
+                        "on-surface": "#191b23",
+                        "tertiary-container": "#666f74",
+                        "primary-fixed": "#dbe1ff",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary-fixed": "#141d21",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#ededf9",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container-low": "#f3f3fe",
+                        "on-secondary-fixed": "#002113",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#006c49",
+                        "primary-container": "#2563eb",
+                        "outline": "#737686",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#dbe4ea",
+                        "background": "#faf8ff",
+                        "on-primary-fixed": "#00174b",
+                        "on-tertiary-fixed-variant": "#3f484d",
+                        "inverse-on-surface": "#f0f0fb",
+                        "tertiary": "#4e565b",
+                        "surface-dim": "#d9d9e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "base": "8px",
+                        "xxl": "48px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Manrope"],
+                        "label-md": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "caption": ["Manrope"],
+                        "h3": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "body-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "h1": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "h3": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "h2": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-white dark:bg-gray-900 font-manrope text-sm font-medium w-full top-0 border-b border-b border-gray-200 dark:border-gray-800 shadow-sm dark:shadow-none sticky z-50">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<!-- Brand -->
+<div class="text-2xl font-black tracking-tight text-blue-600 dark:text-blue-500">
+                SymPet
+            </div>
+<!-- Navigation Links -->
+<div class="hidden md:flex space-x-6">
+<a class="text-blue-600 dark:text-blue-400 font-bold border-b-2 border-blue-600 pb-1" href="#">Shop</a>
+<a class="text-gray-600 dark:text-gray-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors pb-1" href="#">Categories</a>
+<a class="text-gray-600 dark:text-gray-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors pb-1" href="#">Offers</a>
+<a class="text-gray-600 dark:text-gray-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors pb-1" href="#">Support</a>
+</div>
+<!-- Trailing Icons / Search -->
+<div class="flex items-center space-x-4">
+<div class="relative hidden md:block">
+<input class="pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-full text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-64 transition-all" placeholder="Search..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-[20px]">search</span>
+</div>
+<button class="text-gray-600 dark:text-gray-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors opacity-80 duration-150">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button class="text-gray-600 dark:text-gray-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-gutter py-xl flex flex-col md:flex-row gap-gutter">
+<!-- Left Sidebar (Filters) -->
+<aside class="w-full md:w-64 flex-shrink-0 space-y-md hidden md:block">
+<div class="bg-surface-container-lowest rounded-lg p-lg shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-surface-variant">
+<h3 class="font-h3 text-h3 text-on-surface mb-md">Filters</h3>
+<!-- Category Filter -->
+<div class="mb-lg border-b border-surface-variant pb-md">
+<h4 class="font-label-md text-label-md text-on-surface-variant mb-sm">Category</h4>
+<div class="space-y-sm">
+<label class="flex items-center space-x-sm cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Dog Food</span>
+</label>
+<label class="flex items-center space-x-sm cursor-pointer">
+<input class="rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Cat Food</span>
+</label>
+<label class="flex items-center space-x-sm cursor-pointer">
+<input class="rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Toys</span>
+</label>
+<label class="flex items-center space-x-sm cursor-pointer">
+<input class="rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Accessories</span>
+</label>
+</div>
+</div>
+<!-- Price Filter -->
+<div class="mb-lg border-b border-surface-variant pb-md">
+<h4 class="font-label-md text-label-md text-on-surface-variant mb-sm">Price</h4>
+<div class="flex items-center space-x-sm">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-DEFAULT text-sm p-2 focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Min" type="number"/>
+<span class="text-on-surface-variant">-</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-DEFAULT text-sm p-2 focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Max" type="number"/>
+</div>
+</div>
+<!-- Brand Filter -->
+<div class="mb-lg border-b border-surface-variant pb-md">
+<h4 class="font-label-md text-label-md text-on-surface-variant mb-sm">Brand</h4>
+<div class="space-y-sm">
+<label class="flex items-center space-x-sm cursor-pointer">
+<input class="rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Pawsome</span>
+</label>
+<label class="flex items-center space-x-sm cursor-pointer">
+<input class="rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">HealthyPet</span>
+</label>
+<label class="flex items-center space-x-sm cursor-pointer">
+<input class="rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">FetchLife</span>
+</label>
+</div>
+</div>
+<!-- Rating Filter -->
+<div>
+<h4 class="font-label-md text-label-md text-on-surface-variant mb-sm">Rating</h4>
+<div class="space-y-sm">
+<label class="flex items-center space-x-sm cursor-pointer">
+<input class="text-primary focus:ring-primary border-outline-variant" name="rating" type="radio"/>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</label>
+<label class="flex items-center space-x-sm cursor-pointer">
+<input class="text-primary focus:ring-primary border-outline-variant" name="rating" type="radio"/>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-surface-variant" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 font-caption text-caption text-on-surface-variant">&amp; Up</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+</aside>
+<!-- Product Grid Area -->
+<div class="flex-grow flex flex-col">
+<!-- Top Controls (Results Count & Sort) -->
+<div class="flex justify-between items-center mb-md bg-surface-container-lowest p-md rounded-lg shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-surface-variant">
+<div class="font-body-md text-body-md text-on-surface-variant">
+                    Showing <span class="font-label-md text-label-md text-on-surface">1-12</span> of <span class="font-label-md text-label-md text-on-surface">124</span> results
+                </div>
+<div class="flex items-center space-x-sm">
+<label class="font-caption text-caption text-on-surface-variant" for="sort">Sort by:</label>
+<select class="bg-surface border border-outline-variant rounded-DEFAULT text-sm py-1.5 pl-3 pr-8 focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md text-on-surface" id="sort">
+<option>Recommended</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+<option>Newest Arrivals</option>
+</select>
+<!-- Mobile Filter Toggle -->
+<button class="md:hidden ml-sm p-1.5 bg-surface-variant rounded-DEFAULT text-on-surface">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Product Card 1 -->
+<div class="bg-surface-container-lowest rounded-lg overflow-hidden border border-surface-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0px_10px_30px_rgba(0,0,0,0.1)] hover:-translate-y-[2px] transition-all duration-300 flex flex-col">
+<div class="relative w-full aspect-square bg-surface-container">
+<img alt="Premium dry dog food kibble in a white ceramic bowl on a light wooden table" class="object-cover w-full h-full" data-alt="close-up of premium dry dog food kibble spilling from a rustic burlap sack onto a clean light wood surface with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYGGQATNaad9HFz2XuufEhoQR5noCyzImBIafSbKj4NqEJAfaYwD0dsVjt789XTdFbi1x0-Ne8T1H9di1SXA2ve3cbpguDTZHeq28BCOvzqshlvotHQcWvlWqHUJzdiWHBx2EdCvrGvMMHr8WpUaoOB_oN1TIcJqYTgbS055lyo5ocHEJYmLy2Tf74-hOzrNsnEF5BI9PKP-S1WRAvjROe5vFOKxO2ha1G2C8bKMrtp4QN9W3Gx8fggbsJ4XMony7j5Od6pmLT_2Q"/>
+<div class="absolute top-sm left-sm bg-secondary text-on-secondary font-caption text-caption px-2 py-1 rounded-full">Best Seller</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<h3 class="font-h3 text-h3 text-on-surface mb-xs line-clamp-2">Premium Adult Dog Nutrition Formula</h3>
+<p class="font-caption text-caption text-on-surface-variant mb-sm">HealthyPet • 15 lb bag</p>
+<div class="flex items-center mb-md mt-auto">
+<div class="flex text-primary text-[14px]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<span class="ml-2 font-caption text-caption text-on-surface-variant">(428)</span>
+</div>
+<div class="flex justify-between items-center mb-md">
+<span class="font-h2 text-h2 text-primary">$45.99</span>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg hover:bg-primary-container transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span> Add to Cart
+                        </button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface-container-lowest rounded-lg overflow-hidden border border-surface-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0px_10px_30px_rgba(0,0,0,0.1)] hover:-translate-y-[2px] transition-all duration-300 flex flex-col">
+<div class="relative w-full aspect-square bg-surface-container">
+<img alt="Colorful braided dog rope toy isolated on a clean white background" class="object-cover w-full h-full" data-alt="vibrant multicolored braided rope dog toy resting on a clean white studio background with bright even lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzyyrxpsFXz0TItOUsEb7P8SvwGikGWn1mVXTwD6rbknNrmH-B-db3Sd7Rc0gfFis_-QaonVFCklWn4nHhNTmsKIsC6p4m1g8q4w4fe86Nr4AvySFr4JLmC7gFbaebUnD0zXNqYgxkwG3vM6tvY3q5lfaXZM5EN6T-nHYydnH5X2AkJqOoNJwrvGNQ_xkgvqWBpB48uQkI7tndynlrW6B3nCv_8_QVHXZmmEG4Hv8wr-1dz3b2PjWoy08a8RkBTd3dkX1yOnYmVak"/>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<h3 class="font-h3 text-h3 text-on-surface mb-xs line-clamp-2">Indestructible Tough Rope Toy</h3>
+<p class="font-caption text-caption text-on-surface-variant mb-sm">FetchLife • Large</p>
+<div class="flex items-center mb-md mt-auto">
+<div class="flex text-primary text-[14px]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-surface-variant" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="ml-2 font-caption text-caption text-on-surface-variant">(112)</span>
+</div>
+<div class="flex justify-between items-center mb-md">
+<span class="font-h2 text-h2 text-primary">$12.50</span>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg hover:bg-primary-container transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span> Add to Cart
+                        </button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-surface-container-lowest rounded-lg overflow-hidden border border-surface-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0px_10px_30px_rgba(0,0,0,0.1)] hover:-translate-y-[2px] transition-all duration-300 flex flex-col">
+<div class="relative w-full aspect-square bg-surface-container">
+<img alt="Cat lounging on a modern wooden cat tree scratching post" class="object-cover w-full h-full" data-alt="sleek modern minimalist wooden cat tree tower with natural sisal scratching posts placed in a bright airy living room with soft sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC81ripFjBxLczSpkxRFKtUqYZJ40T02SA_upjVjekOKgMPAi3ZAOefP6kj5YHtzTEhuHsIqvzL1y56s3Q-0M9OE4FnyLYdYmCq8BA5Ftcz_ktbOf-7evQz8FQ20XPJ-vvw-pDnBjAaQ9oiEmGZ6oHWKuG1I2PUNy3xi9CLvLu4p4_767aNTWuoxjcngZz5vAqt4uslxQZafP5urXP_D5b2gQypQN8caFBruqX3Id-6Z-zsQhYRgo42Uvxr5zKJf0R3cC0DXcDWpn0"/>
+<div class="absolute top-sm left-sm bg-primary-container text-on-primary-container font-caption text-caption px-2 py-1 rounded-full">New Arrival</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<h3 class="font-h3 text-h3 text-on-surface mb-xs line-clamp-2">Modern Multi-Level Cat Tree</h3>
+<p class="font-caption text-caption text-on-surface-variant mb-sm">Pawsome • Birch Wood</p>
+<div class="flex items-center mb-md mt-auto">
+<div class="flex text-primary text-[14px]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="ml-2 font-caption text-caption text-on-surface-variant">(24)</span>
+</div>
+<div class="flex justify-between items-center mb-md">
+<span class="font-h2 text-h2 text-primary">$129.00</span>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg hover:bg-primary-container transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span> Add to Cart
+                        </button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="bg-surface-container-lowest rounded-lg overflow-hidden border border-surface-variant shadow-[0px_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0px_10px_30px_rgba(0,0,0,0.1)] hover:-translate-y-[2px] transition-all duration-300 flex flex-col">
+<div class="relative w-full aspect-square bg-surface-container">
+<img alt="Plush orthodpedic dog bed in light gray" class="object-cover w-full h-full" data-alt="fluffy light gray orthopedic dog bed with raised bolsters resting on a hardwood floor with warm morning light streaming across it" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw4zPrDQyIkMO8Xlg1rgEIG0M-yUIF15N0AjiXDtjN0o29M75bRAz0_Mdoju1G8o91LR4HW-PH3YFyO1C5hmDJdyqChkSm155tOivCiGUQ_TKteqZJ6DIxQSmoHD9IMGaD5ZRWseRWbp-uy00yfoajA5w91z-0Snn1vMcYlDIxRNPHyuwBRMnPRDu76io7Fqy6ZdglnEjIGrjhs5IajV5tww5pw6_GDh1U2hq-JkudOrnsst_CD1raQkxylh5NOxCi3vc9EsOjBFw"/>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<h3 class="font-h3 text-h3 text-on-surface mb-xs line-clamp-2">Orthopedic Calming Dog Bed</h3>
+<p class="font-caption text-caption text-on-surface-variant mb-sm">Pawsome • Large, Gray</p>
+<div class="flex items-center mb-md mt-auto">
+<div class="flex text-primary text-[14px]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<span class="ml-2 font-caption text-caption text-on-surface-variant">(892)</span>
+</div>
+<div class="flex justify-between items-center mb-md">
+<span class="font-h2 text-h2 text-primary">$59.99</span>
+<span class="font-body-md text-body-md text-on-surface-variant line-through">$79.99</span>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg hover:bg-primary-container transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span> Add to Cart
+                        </button>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-xl flex justify-center">
+<nav class="flex items-center space-x-2">
+<button class="p-2 border border-surface-variant rounded-DEFAULT text-on-surface-variant hover:bg-surface-variant transition-colors disabled:opacity-50">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-DEFAULT bg-primary text-on-primary font-label-md">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-DEFAULT border border-surface-variant text-on-surface hover:bg-surface-variant transition-colors font-label-md">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-DEFAULT border border-surface-variant text-on-surface hover:bg-surface-variant transition-colors font-label-md">3</button>
+<span class="text-on-surface-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-DEFAULT border border-surface-variant text-on-surface hover:bg-surface-variant transition-colors font-label-md">11</button>
+<button class="p-2 border border-surface-variant rounded-DEFAULT text-on-surface-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-gray-950 font-manrope text-xs text-gray-500 w-full py-12 px-6 flex flex-col items-center justify-center space-y-4 border-t border-t border-gray-100 dark:border-gray-900 mt-auto">
+<div class="font-bold text-gray-900 dark:text-white mb-2 text-lg">SymPet</div>
+<div class="flex space-x-6">
+<a class="text-gray-500 hover:text-gray-900 dark:hover:text-gray-200 transition-colors" href="#">Privacy Policy</a>
+<a class="text-gray-500 hover:text-gray-900 dark:hover:text-gray-200 transition-colors" href="#">Terms of Service</a>
+<a class="text-gray-500 hover:text-gray-900 dark:hover:text-gray-200 transition-colors" href="#">Shipping Info</a>
+<a class="text-gray-500 hover:text-gray-900 dark:hover:text-gray-200 transition-colors" href="#">Returns</a>
+</div>
+<div class="mt-4 pt-4 border-t border-gray-100 dark:border-gray-800 w-full max-w-md text-center">
+            © 2024 SymPet. All rights reserved.
+        </div>
+</footer>
+</body></html>

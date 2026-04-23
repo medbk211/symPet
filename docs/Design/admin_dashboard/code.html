@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SymPet Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2e3039",
+                        "on-tertiary-container": "#e9f2f8",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-background": "#191b23",
+                        "on-error": "#ffffff",
+                        "primary": "#004ac6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e1e2ed",
+                        "on-secondary-container": "#00714d",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary-container": "#eeefff",
+                        "surface-bright": "#faf8ff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-high": "#e7e7f3",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-variant": "#e1e2ed",
+                        "tertiary-fixed-dim": "#bfc8ce",
+                        "secondary-container": "#6cf8bb",
+                        "on-error-container": "#93000a",
+                        "surface": "#faf8ff",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c3c6d7",
+                        "surface-tint": "#0053db",
+                        "on-surface": "#191b23",
+                        "tertiary-container": "#666f74",
+                        "primary-fixed": "#dbe1ff",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary-fixed": "#141d21",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#ededf9",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container-low": "#f3f3fe",
+                        "on-secondary-fixed": "#002113",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#006c49",
+                        "primary-container": "#2563eb",
+                        "outline": "#737686",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#dbe4ea",
+                        "background": "#faf8ff",
+                        "on-primary-fixed": "#00174b",
+                        "on-tertiary-fixed-variant": "#3f484d",
+                        "inverse-on-surface": "#f0f0fb",
+                        "tertiary": "#4e565b",
+                        "surface-dim": "#d9d9e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "base": "8px",
+                        "xxl": "48px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Manrope"],
+                        "label-md": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "caption": ["Manrope"],
+                        "h3": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "body-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex">
+<!-- SideNavBar Component -->
+<nav class="fixed left-0 top-0 h-full flex flex-col p-4 space-y-2 h-screen w-64 border-r border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 font-manrope text-sm z-50">
+<div class="mb-8 px-4">
+<h1 class="text-xl font-bold text-blue-600 dark:text-blue-500">SymPet Admin</h1>
+<p class="font-caption text-caption text-on-surface-variant">Management Portal</p>
+</div>
+<ul class="space-y-2 flex-grow">
+<li>
+<a class="flex items-center gap-3 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-lg px-4 py-3 font-semibold" href="#">
+<span class="material-symbols-outlined fill">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-900 rounded-lg px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                    Inventory
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-900 rounded-lg px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+                    Orders
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-900 rounded-lg px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+                    Customers
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-900 rounded-lg px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all" href="#">
+<span class="material-symbols-outlined">insights</span>
+                    Analytics
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-900 rounded-lg px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+<div class="mt-auto px-4 py-4 flex items-center gap-3 border-t border-outline-variant pt-4">
+<img alt="User Avatar" class="w-10 h-10 rounded-full" data-alt="Portrait of a smiling professional man with short dark hair wearing a light blue button-down shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCT13GOvsS2VQZX5Si7KiVo6VJEnHO0agN3iddCdvXiaMrtXWp_5rODffB9qlkheJTsxZ6uXKDlSLSlpKN9XUHr5NPbGD0L2WKDh2V09Wc0lq3cJZRFgFju8oUpKThemS__bQho4XV73JNZaUn-89SH34_8zJhuL3svJjXtwm7J4WJxg3u7tPUGing-TuIXIvVnJoghVjb5v2Sq72bJlro-bozyn7lHYdzF2-TUWJBMY7v4pCOtdbyYQZo-1RItynVvHGJXwBGR1o"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Alex Mercer</p>
+<p class="font-caption text-caption text-on-surface-variant">Administrator</p>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 p-8">
+<!-- Top Bar -->
+<header class="flex justify-between items-center mb-8">
+<div>
+<h2 class="font-h2 text-h2 text-on-surface">Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Here's what's happening with SymPet today.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 border border-outline-variant rounded-lg bg-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-64 text-sm transition-all shadow-sm" placeholder="Search orders, customers..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full border border-surface"></span>
+</button>
+</div>
+</header>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Total Sales</p>
+<h3 class="font-h3 text-h3 text-on-surface mt-1">$24,592.00</h3>
+</div>
+<div class="p-2 bg-primary-container text-on-primary-container rounded-lg">
+<span class="material-symbols-outlined">payments</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="font-caption text-caption font-semibold">+12.5% from last week</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">New Orders</p>
+<h3 class="font-h3 text-h3 text-on-surface mt-1">142</h3>
+</div>
+<div class="p-2 bg-surface-variant text-on-surface-variant rounded-lg">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="font-caption text-caption font-semibold">+5.2% from last week</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Active Customers</p>
+<h3 class="font-h3 text-h3 text-on-surface mt-1">1,204</h3>
+</div>
+<div class="p-2 bg-surface-variant text-on-surface-variant rounded-lg">
+<span class="material-symbols-outlined">group</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-error">
+<span class="material-symbols-outlined text-sm">trending_down</span>
+<span class="font-caption text-caption font-semibold">-1.1% from last week</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Inventory Alerts</p>
+<h3 class="font-h3 text-h3 text-on-surface mt-1">8</h3>
+</div>
+<div class="p-2 bg-error-container text-on-error-container rounded-lg">
+<span class="material-symbols-outlined">warning</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="font-caption text-caption">Items low in stock</span>
+</div>
+</div>
+</div>
+<!-- Chart & Recent Orders Split -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Sales Chart Area (Placeholder) -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-h3 text-h3 text-on-surface">Revenue Overview</h3>
+<select class="border border-outline-variant rounded-md px-3 py-1 text-sm bg-surface text-on-surface-variant focus:outline-none focus:ring-1 focus:ring-primary">
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+<option>This Year</option>
+</select>
+</div>
+<!-- Chart Placeholder -->
+<div class="h-64 w-full bg-surface-container rounded-lg flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-primary-fixed/20 to-transparent opacity-50"></div>
+<span class="material-symbols-outlined text-4xl text-outline-variant relative z-10">bar_chart</span>
+<p class="absolute bottom-4 left-1/2 -translate-x-1/2 font-caption text-caption text-outline">Chart Visualization Area</p>
+</div>
+</div>
+<!-- Top Products -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm">
+<h3 class="font-h3 text-h3 text-on-surface mb-6">Top Products</h3>
+<ul class="space-y-4">
+<li class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex-shrink-0 overflow-hidden">
+<img alt="Dog Food" class="w-full h-full object-cover" data-alt="Premium dry dog food in a stylish brown paper bag with minimalist branding" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD678-J3B_86Ioj_PrkpbR4CxIo9UidCrYZm9Y_STEQ2GbMaZ9O01A2B4ZWhr0bu5fSxCcj8_6WhFJ6SYs9Bz1tUu1X0f8AaUxPw2DHzms5uXYMhfAdSkRPumuytxnVr1kpqpKqGBfbkWJHcnxUgDL9toDbrifADWjTHBk5PonXccBaYBl77LEbcfmam3jwk5R0yZePi5FeT5pxN-Qziegpr4WE2-J7nxWD30l145YTLw_S3pYcLcX4pyPvTup7eBx98usKvH-NOGs"/>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface truncate">Premium Kibble Beef</p>
+<p class="font-caption text-caption text-on-surface-variant">124 sales</p>
+</div>
+<div class="font-label-md text-label-md text-on-surface">$4,960</div>
+</li>
+<li class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex-shrink-0 overflow-hidden">
+<img alt="Cat Toy" class="w-full h-full object-cover" data-alt="Interactive cat toy with colorful feathers on a light grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUMub-jdHxfparRAmzmwm40UA0r_j6eIMvwKdNhhLIUCN_fFuIFHnvw5QqAU5gEOPrV3qgiOKrNgLOj_dPjyrNBnSQU_Pd4a4Rv3hAM2LMic6mlZxJkpN9sMFHzxJKWrcXwJGR7SlCASM_Enlz64JUfM_4m__UtLvB4S34A_FVRC7tPJDvJZx_mC2mulhAbgTfeY3IcL5Jb1_0jUKxcE6V3uuz_vNxtCV0b3YMWkOdWeRPPsH_CjisOsAmaJ31p6BSXNyBhQL02ts"/>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface truncate">Feather Teaser Wand</p>
+<p class="font-caption text-caption text-on-surface-variant">98 sales</p>
+</div>
+<div class="font-label-md text-label-md text-on-surface">$1,470</div>
+</li>
+<li class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex-shrink-0 overflow-hidden">
+<img alt="Dog Bed" class="w-full h-full object-cover" data-alt="Plush memory foam dog bed in neutral grey color" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuuhSUj1Kz_HvqbUQn6fLIBtgVRA81c6gu_PwSM_8OJQ0QXtYxn92U6Se1vCtlaEH0MKnUc3YjUBvVbAP44MthoMi4OEXShsCKTtZ2GWUAXAYMq41knbeBB0IZMi_TOiVWkcp8Ye59kK76w_g_c84fYqpzUQN6KZ0orCV0SQFIXz8LuOP1mK-Z_jBk4Rl3nvwlS3MabqNRCKtyVe0FYYFO4npnaXvMq0WR_nllR9_wRcKnaprLh5hIB8PiYiZAkZLew0UlciitL1Y"/>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface truncate">Orthopedic Pet Bed</p>
+<p class="font-caption text-caption text-on-surface-variant">45 sales</p>
+</div>
+<div class="font-label-md text-label-md text-on-surface">$3,825</div>
+</li>
+</ul>
+<button class="w-full mt-6 py-2 border border-outline-variant text-primary font-label-md text-label-md rounded-lg hover:bg-surface-container-low transition-colors">View All Products</button>
+</div>
+</div>
+<!-- Recent Orders Table -->
+<div class="mt-8 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h3 class="font-h3 text-h3 text-on-surface">Recent Orders</h3>
+<button class="flex items-center gap-2 text-primary hover:text-primary-container font-label-md text-label-md transition-colors">
+                    View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-caption text-caption uppercase tracking-wider border-b border-outline-variant">
+<th class="p-4 font-semibold">Order ID</th>
+<th class="p-4 font-semibold">Customer</th>
+<th class="p-4 font-semibold">Date</th>
+<th class="p-4 font-semibold">Status</th>
+<th class="p-4 font-semibold">Amount</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-4 font-label-md text-label-md text-on-surface">#ORD-001</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs">SJ</div>
+<span class="font-body-md text-body-md text-on-surface">Sarah Jenkins</span>
+</div>
+</td>
+<td class="p-4 font-body-md text-body-md text-on-surface-variant">Oct 24, 2023</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">Completed</span>
+</td>
+<td class="p-4 font-label-md text-label-md text-on-surface">$124.50</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-4 font-label-md text-label-md text-on-surface">#ORD-002</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold text-xs">MR</div>
+<span class="font-body-md text-body-md text-on-surface">Michael Ross</span>
+</div>
+</td>
+<td class="p-4 font-body-md text-body-md text-on-surface-variant">Oct 24, 2023</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-fixed-dim text-on-primary-fixed-variant">Processing</span>
+</td>
+<td class="p-4 font-label-md text-label-md text-on-surface">$85.00</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-4 font-label-md text-label-md text-on-surface">#ORD-003</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold text-xs">EL</div>
+<span class="font-body-md text-body-md text-on-surface">Emma Larson</span>
+</div>
+</td>
+<td class="p-4 font-body-md text-body-md text-on-surface-variant">Oct 23, 2023</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-error-container text-on-error-container">Cancelled</span>
+</td>
+<td class="p-4 font-label-md text-label-md text-on-surface">$45.99</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-4 font-label-md text-label-md text-on-surface">#ORD-004</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed-dim text-on-secondary-fixed flex items-center justify-center font-bold text-xs">DW</div>
+<span class="font-body-md text-body-md text-on-surface">David Wong</span>
+</div>
+</td>
+<td class="p-4 font-body-md text-body-md text-on-surface-variant">Oct 23, 2023</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">Completed</span>
+</td>
+<td class="p-4 font-label-md text-label-md text-on-surface">$210.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</body></html>
